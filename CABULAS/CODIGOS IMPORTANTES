@@ -1,0 +1,123 @@
+SISTEMA CRUUD MODEL______________________________________________________________________________________________
+CONEXAO
+
+    public function conectar(){
+
+        try{
+            $host = "localhost"; 
+            $bdd = "microprojecto";         
+            $username = "root";
+            $password = "";
+           
+
+            $conexao = new PDO("mysql:host=$host; dbname=$bdd", "$username", "$password");
+            $conexao->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            
+            return $conexao;
+
+        } catch(PDOException $e){
+            echo "ERRO na conexao: " . $e->getMessage();
+        }
+    }
+
+LISTAR TODOS OS DADOS DA TABELA___________________________________________________________________________________
+
+    public function buscarTarefa(){
+
+        $sql = "SELECT * FROM listar_tarefas ";
+        $stm = $this->conexao->prepare($sql);
+        $stm->execute();
+        $tarefas = $stm->fetchAll(PDO::FETCH_ASSOC);
+        
+        return $tarefas;
+    }
+
+LISTAR UM DADO DETALHADO___________________________________________________________________________________________
+    
+    public function buscarUmaTarefa($id){
+        $sql = "SELECT * FROM listar_tarefas WHERE id = :id";
+        $stm = $this->conexao->prepare($sql);
+        $stm->bindParam(":id", $id, PDO::PARAM_INT);
+        $stm->execute();
+        return $stm->fetch(PDO::FETCH_ASSOC);
+
+    }
+    // ! atenção
+
+INSERIR DADOS NA TABELA_____________________________________________________________________________________________
+      
+    // * ESTRUTURA  INSERT COMPLETA
+    INSERT INTO nome_da_tabela (coluna1, coluna2, coluna3)
+    VALUES (valor1, valor2, valor3);
+
+    // * EXEMPLO
+    public function inserirDados($nome, $descricao, $statuto){
+
+        $sql = "INSERT INTO listar_tarefas (nome, descricao, statuto)
+                VALUES (:nome, :descricao, :statuto)";
+
+        $stm = $this->conexao->prepare($sql);
+
+        $stm->bindParam(':nome', $nome);
+        $stm->bindParam(':descricao', $descricao);
+        $stm->bindParam(':statuto', $statuto);
+
+        return $stm->execute();
+    }
+    
+
+ACTUALISAR UM DADO DA TABELA________________________________________________________________________________________ 
+
+    public function actualisarDados($nome, $descricao, $statuto, $id){
+        $sql = "UPDATE listar_tarefas
+        SET nome = :nome, descricao = :descricao, statuto = :estatuto
+        WHERE id = :id";
+
+        $stm =$this->conexao->prepare($sql);
+
+        return $stm->execute([
+            ':nome' => $nome ,
+            ':descricao' => $descricao,
+            ':estatuto' => $statuto,
+            ':id' => $id
+        ]);
+
+    }
+
+ELIMINAR OS DADOS____________________________________________________________________________________________________
+
+    public function deleteTarefa($id){
+        $sql = "DELETE FROM listar_tarefas WHERE id = :id";
+        $stm = $this->conexao->prepare($sql);
+        $stm->bindParam(":id", $id, PDO::PARAM_INT);
+
+        return $stm->execute();
+
+    }
+APREENDER UTILISAR NAMESPACE_________________________________________________________________________________________
+
+    namespace Salva\Projecto01Listar\Controllers; // pagina principal uso a raiz e pasta que tem classe  
+    use Salva\Projecto01Listar\Models\TarefaModel; // uso a raiz pasta que tem classe e nome da classe   
+
+DEVO SEMPRE CRIAR OBJECTO NO CONSTUCT_________________________________________________________________________________
+    ASSIM CADA FUNCAO NAO TENHO NECESSIDADE CRIAR OBJECTO NO CONSTRUCT ELE RODA AUTOMATICAMENTE
+    
+    Private $Model;
+
+    public function  __construct(){ // roda automaticamente
+        $this->Model = new TarefaModel; // criar objecto 
+    }
+
+DAPOIS CRIAR OBJECTO JA POSSO CHAMAR A FUNCAO DE OUTRA CLASSE_________________________________________________________
+
+    public function listarTarefa(){
+        $tarefas = $this->Model->buscarTarefa(); // recebi os dados do model 
+    }  
+    
+QUANDO EU QUERO RECEBER DADOS DO FORMULARIO__________________________________________________________________________
+
+    if($_SERVER["REQUEST_METHOD"] === "POST"){}    
+
+EM VEZ DE USAR REQUIRE_ONCE POSSO USAR PERFEITAMENTE PARA CARREGAR A PAGINA ATE E MAIS ACONSELHAVEL__________________
+
+    header("Location: /PROJECTO_01_LISTAR/");    

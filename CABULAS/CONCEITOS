@@ -1,0 +1,74 @@
+
+1 - // * COMO CRIAR COMPOSER
+    (composer init)
+
+2 - INSTALAR BIBBLIOTECAS
+(composer require altorouter/altorouter)
+
+___________________________________________________________________________________________________________________
+
+3 - todas as URLs devem passar pelo index.php e isso que htaccess faz
+(.htaccess )
+    E A MELHOR APACHE QUE NAO HOUVE NEM UMA FALHA FOI ESTE
+
+    RewriteEngine On
+
+    RewriteRule ^$ public/index.php [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ public/index.php [QSA,L] 
+
+__________________________________________________________________________________________________________________
+
+
+NAMEESPACE
+Namespace = Prefixo (ELE ESTA NO COMPOSER ESCRITO) + Subpastas(DAR CONTINUIDADE NAS PASTAS) + Nome da classe
+namespace prefixo(Salva\Projecto01Listar) + Subpastas(Controllers);
+
+No namespace → só vai o nome das pastas.
+No use → vai o namespace + o nome da classe.
+
+__________________________________________________________________________________________________________________
+
+4 - PARA CRIAR UMA ROTA E PRECISO 
+
+    toda a rota precisa de 
+    4 elementos:
+
+    Método HTTP
+
+    URL
+
+    Destino → Namespace + Classe + Método
+
+    Nome interno da rota (opcional)
+
+    $router->map('METHOD HTTP','URL','NAMEESPACE(PREFIXO + SUBPASTAS) + CLASS + METHOD','NOME DA ROTA');
+    EX:  $router->map('GET','/','Salva\\Projecto01Listar\\Controllers\\TarefaController#listarTarefa','listar'); 
+
+__________________________________________________________________________________________________________________    
+
+PROXIMO PASSO GUARDAR PROJECTO NO GHITHUP
+SOLUÇÃO 2 — Inicializar o Git manualmente (100% funciona)
+
+    terminal
+    new terminal
+    vai mostrar a direcao das pastas
+    git init - significa iniciar o git 
+    git add - significa adicionar todos os ficheiros ao git 
+    git commit -m "Primeiro commit do projecto" -  aqui estou criar o commit com titulo
+    git reset - ele desfaz git add . 
+    git branch -m main - serve para usar main como nossa branch principal
+
+    git status - serve para verificar o estado actual do projecto
+    Remove-Item -Recurse -Force .git - serve para remover o git do projecto 
+
+
+
+
+
+
+
+
+    

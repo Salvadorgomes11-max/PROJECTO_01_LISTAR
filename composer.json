@@ -1,0 +1,17 @@
+{
+    "name": "salva/projecto_01_listar",
+    "autoload": {
+        "psr-4": {
+            "Salva\\Projecto01Listar\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Salvador",
+            "email": "salvador_gomes@hotmail.com"
+        }
+    ],
+    "require": {
+        "altorouter/altorouter": "^2.0"
+    }
+}
